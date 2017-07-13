@@ -1,8 +1,9 @@
 # Firewall module
 
-class firewall {
+class firewall () {
 
   package { 'squid' :
     ensure => present,
   }
+  
 }
