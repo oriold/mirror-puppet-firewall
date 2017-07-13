@@ -1,0 +1,10 @@
+{
+    "name": "firewall",
+    "version": "0.1.0",
+    "author": "Oriol Demaria",
+    "summary": "Firewall module",
+    "license": "ISC",
+    "source": "git@gitlab.the-grid.xyz:puppet/puppet-firewall.git",
+    "project_page": "https://gitlab.the-grid.xyz/puppet/puppet-firewall",
+    "issues_url": null
+}
