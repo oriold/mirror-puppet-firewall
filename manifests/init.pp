@@ -1,6 +1,12 @@
 # Firewall module
 
-class firewall {
+class firewall (
+
+  $squid_debug         = undef,
+  $squid_outgoing_ipv4 = undef,
+  $squid_outgoing_ipv6 = undef,
+
+) {
 
   package { 'squid' :
     ensure => present,
@@ -11,11 +17,11 @@ class firewall {
   }
 
   file { '/etc/squid/squid.conf' :
-    owner  => root,
-    group  => _squid,
-    mode   => '0644',
-    source => 'puppet:///modules/firewall/squid.conf',
-    notify => Service['squid'],
+    owner   => root,
+    group   => _squid,
+    mode    => '0644',
+    content => template('firewall/squid.conf.erb'),
+    notify  => Service['squid'],
   }
   
 }

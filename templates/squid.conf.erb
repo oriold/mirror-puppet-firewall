@@ -65,8 +65,12 @@ http_port 127.0.0.1:3127 intercept
 http_port 3128
 
 # Outgoing address
-#tcp_outgoing_address 188.40.76.115 !to_ipv6
-#tcp_outgoing_address 2a01:4f8:221:9c1::b to_ipv6
+<% if @squid_outgoing_ipv4 %>
+tcp_outgoing_address <%= @squid_outgoing_ipv4 %> !to_ipv6
+<% end -%>
+<% if @squid_outgoing_ipv6 %>
+tcp_outgoing_address <%= @squid_outgoing_ipv6 %> to_ipv6
+<% end -%>
 
 # Uncomment and adjust the following to add a disk cache directory.
 #cache_dir ufs /var/squid/cache 100 16 256
@@ -78,9 +82,12 @@ coredump_dir /var/squid/cache
 
 # Logs
 logformat squidip      %ts.%03tu %6tr %>A %Ss/%03>Hs %<st %rm %ru %[un %Sh/%<a %mt
-access_log /var/squid/logs/access.log squidip_log
 
+<% if @squid_debug %>
+access_log /var/squid/logs/access.log squidip_log
+<% else %>
 access_log none
+<% end -%>
 cache_store_log none       
 
 #
