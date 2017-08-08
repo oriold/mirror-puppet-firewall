@@ -83,7 +83,7 @@ coredump_dir /var/squid/cache
 logformat squidip      %ts.%03tu %6tr %>A %Ss/%03>Hs %<st %rm %ru %[un %Sh/%<a %mt
 
 <% if @squid_debug %>
-access_log /var/squid/logs/access.log squidip_log
+access_log /var/squid/logs/access.log squidip
 <% else %>
 access_log none
 <% end -%>
