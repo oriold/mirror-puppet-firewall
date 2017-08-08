@@ -73,8 +73,7 @@ tcp_outgoing_address <%= @squid_outgoing_ipv6 %> to_ipv6
 <% end -%>
 
 # Uncomment and adjust the following to add a disk cache directory.
-#cache_dir ufs /var/squid/cache 100 16 256
-cache_dir ufs /var/squid/cache 7168 16 256
+cache_dir ufs /var/squid/cache <%= @squid_cache_size %> 16 256
 maximum_object_size 20480 KB
 
 # Leave coredumps in the first cache dir

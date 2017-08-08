@@ -3,6 +3,7 @@
 class firewall (
 
   $squid_debug         = undef,
+  $squid_cache_size    = '2048',
   $squid_outgoing_ipv4 = undef,
   $squid_outgoing_ipv6 = undef,
 
