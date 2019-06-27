@@ -62,6 +62,7 @@ http_access deny all
 
 # Squid normally listens to port 3128
 http_port 127.0.0.1:3127 intercept
+http_port [::1]:3127 intercept
 http_port 3128
 
 # Outgoing address
@@ -85,6 +86,7 @@ logformat squidip      %ts.%03tu %6tr %>A %Ss/%03>Hs %<st %rm %ru %[un %Sh/%<a %
 <% if @squid_debug %>
 access_log /var/squid/logs/access.log squidip
 <% else %>
+#access_log /var/squid/logs/access.log squidip
 access_log none
 <% end -%>
 cache_store_log none       
