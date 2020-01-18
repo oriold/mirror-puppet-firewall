@@ -70,6 +70,14 @@ class firewall (
       content => template('firewall/sockd.conf.erb'),
       notify  => Service['sockd'],
     }
+
+    file { '/etc/monit.d/sockd' :
+      owner  => root,
+      group  => wheel,
+      mode   => '0644',
+      source => 'puppet:///modules/firewall/monit.sockd',
+      notify => Service['monit'],
+    }
   }
   
 }

@@ -1,0 +1,6 @@
+check host sockd with address 127.0.0.1
+  start program = "/usr/sbin/rcctl start sockd"
+  stop program = "/usr/sbin/rcctl stop sockd"
+  if failed port 1080
+    then restart
+  if 3 restarts within 5 cycles then timeout
