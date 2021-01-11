@@ -11,6 +11,11 @@ class firewall (
 
 ) {
 
+  # Other packages
+  package { 'dnsmasq' :
+    ensure => installed,
+  }
+
   # HTTP proxy
   package { 'squid' :
     ensure => installed,
